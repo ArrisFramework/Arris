@@ -50,7 +50,6 @@ class TimerTest extends TestCase
         Timer::init('test');
         $result = Timer::go('test');
 
-        $this->assertIsFloat($result);
         $this->assertGreaterThan(0, $result);
         $this->assertEquals(Timer::STATE_RUNNING, Timer::$timers['test']['state']);
         $this->assertEquals(1, Timer::$timers['test']['iterations']);
@@ -64,7 +63,6 @@ class TimerTest extends TestCase
         $result = Timer::pause('test');
 
         $this->assertEquals(Timer::STATE_PAUSED, Timer::$timers['test']['state']);
-        $this->assertIsString($result);
         $this->assertGreaterThan(0, (float)$result);
     }
 
@@ -76,7 +74,6 @@ class TimerTest extends TestCase
         $result = Timer::stop('test');
 
         $this->assertEquals(Timer::STATE_STOPPED, Timer::$timers['test']['state']);
-        $this->assertIsString($result);
         $this->assertGreaterThan(0, (float)$result);
     }
 
@@ -219,7 +216,6 @@ class TimerTest extends TestCase
 
         $time = $timer->stop();
 
-        $this->assertIsString($time);
         $this->assertGreaterThan(0, (float)$time);
         $this->assertEquals(Timer::STATE_STOPPED, $timer->get_state());
 

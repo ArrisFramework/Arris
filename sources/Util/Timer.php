@@ -4,6 +4,24 @@ declare(strict_types=1);
 
 namespace Arris\Util;
 
+/**
+ * Таймер с "магическим" API: методы реализованы через __call()/__callStatic().
+ * Контракты объявлены в @method для IDE и статического анализа (PHPStan).
+ *
+ * @method static void   start(string $name = 'default', int $round = 6)
+ * @method static float  go(string $name = 'default')
+ * @method static string pause(string $name = 'default')
+ * @method static string stop(string $name = 'default')
+ * @method static void   stopAll()
+ * @method static float  get(string $name = 'default')
+ * @method static bool   destroy(string $name = 'default')
+ * @method static bool   is_exists(string $name = 'default')
+ * @method static int    get_state(string $name = 'default')
+ * @method static array  get_all_timers()
+ *
+ * Инстансные вызовы ($timer->go() и т.п.) разрешаются через __call() и
+ * используют эти же сигнатуры: PHPStan допускает вызов static @method на объекте.
+ */
 class Timer
 {
     public const DEFAULT_INTERNAL_NAME = 'default';

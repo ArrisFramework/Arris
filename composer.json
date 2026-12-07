@@ -28,11 +28,12 @@
         "psr/log": "*"
     },
     "require-dev": {
-        "predis/predis": "^2.0",
-        "symfony/var-dumper": "^5.4",
         "phpunit/phpunit": "^10",
+        "predis/predis": "^2.0",
+        "psr/simple-cache": "^3.0",
         "scrutinizer/ocular": "^1.9",
         "squizlabs/php_codesniffer": "^3.6",
+        "symfony/var-dumper": "^5.4",
         "symfony/yaml": "^5.4"
     },
     "suggest": {

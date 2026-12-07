@@ -99,7 +99,7 @@ class Debug implements DebugInterface
 
         foreach ($array as $key => $value)
         {
-            $v = is_array($value) ? static::ddt_prepare($value) : $value;
+            $v = is_array($value) ? self::ddt_prepare($value) : $value;
 
             $print .= "<tr>";
             $print .= "<td>{$key}</td>";

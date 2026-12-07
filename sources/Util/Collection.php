@@ -7,6 +7,9 @@ namespace Arris\Util;
 use ArrayIterator;
 use Traversable;
 
+/**
+ * @phpstan-consistent-constructor
+ */
 class Collection implements CollectionInterface
 {
     private array $items = [];

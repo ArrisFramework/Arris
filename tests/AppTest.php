@@ -76,6 +76,7 @@ class AppTest extends TestCase
         $app = App::getInstance();
 
         // Записываем через магический сеттер
+        // @phpstan-ignore property.notFound (проверяем магический __set)
         $app->magicProp = 'magic';
 
         // Читаем через магические методы
@@ -87,6 +88,7 @@ class AppTest extends TestCase
 
         // И наоборот: set/get видно через магический геттер
         $app->set('regular', 'value');
+        // @phpstan-ignore property.notFound (проверяем магический __get)
         $this->assertEquals('value', $app->regular);
     }
 
@@ -311,6 +313,7 @@ class AppTest extends TestCase
         $this->expectExceptionMessage('Cannot clone');
 
         $app = App::getInstance();
+        // @phpstan-ignore expr.resultUnused (проверяем, что __clone бросает исключение)
         clone $app;
     }
 

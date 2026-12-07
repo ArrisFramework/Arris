@@ -85,12 +85,13 @@ class AppErrorHandler
     {
         $this->globalErrorReporting = error_reporting();
         set_exception_handler([$this, 'handle']);
-        set_error_handler(function (int $severity, string $message, string $file, int $line) {
+        set_error_handler(function (int $severity, string $message, string $file, int $line): bool {
+            // true = ошибка обработана (подавлена/отфильтрована), стандартный handler не вызывается
             if (error_reporting() !== $this->globalErrorReporting) {
-                return;
+                return true;
             }
             if (!($this->errorReporting & $severity)) {
-                return;
+                return true;
             }
             throw new \ErrorException($message, 0, $severity, $file, $line);
         });
@@ -380,10 +381,10 @@ CSS;
         }
         // режем по границе UTF-8, чтобы не выводить битый символ
         $cut = substr($value, 0, $max);
-        while ($cut !== '' && $cut !== false && !preg_match('//u', $cut)) {
+        while ($cut !== '' && !preg_match('//u', $cut)) {
             $cut = substr($cut, 0, -1);
         }
-        return ($cut !== false ? $cut : '') . '...';
+        return $cut . '...';
     }
 
     private function argValue(mixed $v): string

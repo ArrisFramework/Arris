@@ -12,7 +12,7 @@ interface ArraysInterface
         bool $treatEmptyAsMissing = false
     ): array;
 
-    public static function filter(array $input, callable $callback = null, int $flag = 0): array;
+    public static function filter(array $input, ?callable $callback = null, int $flag = 0): array;
 
     public static function allowed(mixed $value, array $allowed, mixed $default = null, bool $strict = true): mixed;
 

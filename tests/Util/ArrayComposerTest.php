@@ -258,7 +258,6 @@ class ArrayComposerTest extends TestCase
         $merger = new ArrayComposer($this->baseConfig);
         $result = $merger->toArray();
 
-        $this->assertIsArray($result);
         $this->assertEquals($this->baseConfig, $result);
     }
 

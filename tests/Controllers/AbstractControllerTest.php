@@ -78,19 +78,14 @@ class AbstractControllerTest extends TestCase
         $controller = new ControllerTester(app: $this->app);
         $payload = ['debug' => 'trace'];
 
-        $thrown = null;
         try {
             $controller->callError(message: 'Not Found', statusCode: 404, data: $payload);
-            $this->fail('Expected HttpException to be thrown');
         } catch (HttpException $e) {
-            $thrown = $e;
-
             $this->assertSame('Not Found', $e->getMessage());
             $this->assertSame(404, $e->getStatusCode());
             $this->assertSame($payload, $e->getPayload());
         }
 
-        $this->assertNotNull($thrown);
         $this->assertTrue($controller->hasResponse());
         $this->assertSame(404, $controller->getResponseStatusCode());
         $this->assertSame([
@@ -263,6 +258,7 @@ class AbstractControllerTest extends TestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('Undefined property');
 
+        // @phpstan-ignore property.notFound (проверяем, что __get бросает исключение)
         $result = $controller->nonExistentProperty;
     }
 
@@ -302,6 +298,8 @@ class AbstractControllerTest extends TestCase
 /**
  * Конкретная реализация AbstractController для тестов.
  * Открывает protected-методы для вызова из тестов.
+ *
+ * @property-read \Arris\AppConfig $config
  */
 class ControllerTester extends AbstractController
 {

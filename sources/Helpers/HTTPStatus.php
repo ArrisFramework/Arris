@@ -335,11 +335,25 @@ enum HTTPStatus: int implements HTTPStatusInterface
     }
 
     /**
+     * Проверяет, попадает ли код в полуинтервал [$min, $max).
+     *
+     * Сравнение вынесено в метод с параметрами типа int: иначе PHPStan
+     * сворачивает `$this->value` в union литералов всех кейсов enum и
+     * помечает сравнения как истинные всегда.
+     */
+    private function isBetween(int $min, int $max): bool
+    {
+        $value = $this->value;
+
+        return $value >= $min && $value < $max;
+    }
+
+    /**
      * Проверяет, является ли статус информационным (1xx).
      */
     public function isInformational(): bool
     {
-        return $this->value >= 100 && $this->value < 200;
+        return $this->isBetween(100, 200);
     }
 
     /**
@@ -347,7 +361,7 @@ enum HTTPStatus: int implements HTTPStatusInterface
      */
     public function isSuccess(): bool
     {
-        return $this->value >= 200 && $this->value < 300;
+        return $this->isBetween(200, 300);
     }
 
     /**
@@ -355,7 +369,7 @@ enum HTTPStatus: int implements HTTPStatusInterface
      */
     public function isRedirection(): bool
     {
-        return $this->value >= 300 && $this->value < 400;
+        return $this->isBetween(300, 400);
     }
 
     /**
@@ -363,7 +377,7 @@ enum HTTPStatus: int implements HTTPStatusInterface
      */
     public function isClientError(): bool
     {
-        return $this->value >= 400 && $this->value < 500;
+        return $this->isBetween(400, 500);
     }
 
     /**
@@ -371,7 +385,7 @@ enum HTTPStatus: int implements HTTPStatusInterface
      */
     public function isServerError(): bool
     {
-        return $this->value >= 500 && $this->value < 600;
+        return $this->isBetween(500, 600);
     }
 
     /**

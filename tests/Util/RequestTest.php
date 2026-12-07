@@ -134,7 +134,7 @@ class RequestTest extends TestCase
     #[Test]
     public function jsonBodyAlwaysReturnsArrayInCli(): void
     {
-        $this->assertIsArray(Request::jsonBody());
+        $this->assertSame([], Request::jsonBody());
     }
 
     // ── email() ───────────────────────────────────────────────────────
@@ -305,7 +305,6 @@ class RequestTest extends TestCase
     public function checkboxReturnsIntOne(): void
     {
         $result = Request::checkbox('c', from: ['c' => '1']);
-        $this->assertIsInt($result);
         $this->assertSame(1, $result);
     }
 
@@ -313,7 +312,6 @@ class RequestTest extends TestCase
     public function checkboxReturnsIntZero(): void
     {
         $result = Request::checkbox('c', from: ['c' => '0']);
-        $this->assertIsInt($result);
         $this->assertSame(0, $result);
     }
 

@@ -176,10 +176,24 @@ enum HTTPStatusExtended: int implements HTTPStatusExtendedInterface
         return "HTTP/{$httpVersion} {$this->value} {$this->getReasonPhrase()}";
     }
 
-    public function isInformational(): bool { return $this->value >= 100 && $this->value < 200; }
-    public function isSuccess(): bool     { return $this->value >= 200 && $this->value < 300; }
-    public function isRedirection(): bool { return $this->value >= 300 && $this->value < 400; }
-    public function isClientError(): bool { return $this->value >= 400 && $this->value < 500; }
-    public function isServerError(): bool { return $this->value >= 500 && $this->value < 600; }
+    /**
+     * Проверяет, попадает ли код в полуинтервал [$min, $max).
+     *
+     * Сравнение вынесено в метод с параметрами типа int: иначе PHPStan
+     * сворачивает `$this->value` в union литералов всех кейсов enum и
+     * помечает сравнения как всегда истинные.
+     */
+    private function isBetween(int $min, int $max): bool
+    {
+        $value = $this->value;
+
+        return $value >= $min && $value < $max;
+    }
+
+    public function isInformational(): bool { return $this->isBetween(100, 200); }
+    public function isSuccess(): bool     { return $this->isBetween(200, 300); }
+    public function isRedirection(): bool { return $this->isBetween(300, 400); }
+    public function isClientError(): bool { return $this->isBetween(400, 500); }
+    public function isServerError(): bool { return $this->isBetween(500, 600); }
     public function isError(): bool       { return $this->isClientError() || $this->isServerError(); }
 }

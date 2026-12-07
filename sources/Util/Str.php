@@ -10,6 +10,8 @@ namespace Arris\Util;
  * All transformers (lower, upper, trim, append, ...) return a NEW instance
  * and leave the original untouched. The only exception: limit()/words()
  * return $this when the string does not change.
+ *
+ * @phpstan-consistent-constructor
  */
 class Str implements StrInterface
 {

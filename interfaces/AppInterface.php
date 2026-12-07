@@ -63,7 +63,7 @@ interface AppInterface
     public function all(): array;
 
 
-    /* ===================== DI & SERVICES =========================== */
+    /* ===================== SERVICES =========================== */
 
     public function addService(string $name, mixed $definition = null): void;
 

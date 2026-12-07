@@ -8,4 +8,5 @@ node_modules
 
 # Ignore test & coverage files
 .phpunit.result.cache
+.phpunit.cache/
 coverage.clover

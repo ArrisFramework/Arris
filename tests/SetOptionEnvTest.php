@@ -30,7 +30,7 @@ class SetOptionEnvTest extends TestCase
     public function testOptionHaveField()
     {
         $this->assertEquals('key1 is 1', test($this->options, 'key1', 'FOO'));
-        $this->assertEquals('BAR', test(['x' => 'y'], 'xz', 'FOO', 40));
+        $this->assertEquals('BAR', test(['x' => 'y'], 'xz', 'FOO', '40'));
     }
 
     /**
@@ -41,7 +41,7 @@ class SetOptionEnvTest extends TestCase
     {
         $this->assertEquals(null, test($this->options, 'key3', null));
         $this->assertEquals('BAR', test($this->options, 'key3', 'FOO'));
-        $this->assertEquals(40, test($this->options, 'key3', 'XXX', 40));
+        $this->assertEquals('40', test($this->options, 'key3', 'XXX', '40'));
 
         $this->assertEquals('BAR', test($this->options, null, 'FOO'));
         $this->assertEquals('ZZZ', test($this->options, null, 'key3', 'ZZZ'));

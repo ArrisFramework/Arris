@@ -14,7 +14,7 @@ class Random implements RandomInterface
      *  - Random::weighted(['a' => 0, 'b' => 1])   => всегда 'b'
      *  - Random::weighted(['a' => 0], 'none')     => 'none'
      *
-     * @param array<int|string, int|float> $weights Веса: ключ => вес
+     * @param array<int|string, mixed> $weights Веса: ключ => вес (int|float; проверяется в рантайме)
      * @param mixed $fallback Значение, возвращаемое если сумма весов равна нулю
      *
      * @return int|string|mixed Ключ массива или $fallback

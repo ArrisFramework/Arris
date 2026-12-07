@@ -22,7 +22,7 @@ class App implements AppInterface
      * приложения (App\App extends Arris\App), а не быть жёстко привязанными
      * к имени App\App. Если не задан — хелперы работают с Arris\App.
      *
-     * @var class-string<static>|null
+     * @var class-string<self>|null
      */
     private static ?string $applicationClass = null;
 
@@ -204,7 +204,7 @@ class App implements AppInterface
             0 => $instance->getConfig(null),
             1 => $instance->getConfig($key),
             2 => $instance->setConfig($key, $value),
-            3 => $instance->getConfig($key, $default)
+            default => $instance->getConfig($key, $default),
         };
     }
 
@@ -266,7 +266,7 @@ class App implements AppInterface
      * @param string $key
      * @param mixed|null $value
      *
-     * @return App
+     * @return static
      */
     public function setConfig(string $key, mixed $value = null): static
     {

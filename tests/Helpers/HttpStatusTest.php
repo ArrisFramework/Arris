@@ -94,9 +94,14 @@ final class HttpStatusTest extends TestCase
     /**
      * Тестирует безопасное получение Enum из невалидного кода.
      */
-    public function testTryFromWithInvalidCodeReturnsNull(): void
+    #[DataProvider('provideInvalidHttpCodes')]
+    public function testTryFromWithInvalidCodeReturnsNull(int $code): void
     {
-        $this->assertNull(HttpStatus::tryFrom(999));
-        $this->assertNull(HttpStatus::tryFrom(0));
+        $this->assertNull(HttpStatus::tryFrom($code));
+    }
+
+    public static function provideInvalidHttpCodes(): array
+    {
+        return [[999], [0]];
     }
 }
